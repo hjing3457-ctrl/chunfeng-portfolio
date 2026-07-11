@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="春风十二度的个人作品集网站，展示 AI 探索、作品、文章记录和个人成长。"
+    />
+    <title>春风十二度｜个人作品集</title>
+    <style>
+      #dify-chatbot-bubble-button {
+        background-color: #1c64f2 !important;
+      }
+
+      #dify-chatbot-bubble-window {
+        width: min(24rem, calc(100vw - 2rem)) !important;
+        height: min(40rem, calc(100dvh - 7rem)) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      window.difyChatbotConfig = {
+        token: 'YOUR_DIFY_CHATBOT_TOKEN',
+        inputs: {},
+        systemVariables: {},
+        userVariables: {},
+      };
+    </script>
+    <script
+      src="https://udify.app/embed.min.js"
+      id="YOUR_DIFY_CHATBOT_TOKEN"
+      defer
+    ></script>
+  </body>
+</html>
