@@ -30,6 +30,11 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Configure Dify chatbot
+        env:
+          DIFY_CHATBOT_TOKEN: ${{ secrets.DIFY_CHATBOT_TOKEN }}
+        run: |
+          node -e "const fs=require('fs'); const p='index.html'; const token=process.env.DIFY_CHATBOT_TOKEN; if(!token) throw new Error('DIFY_CHATBOT_TOKEN is missing'); fs.writeFileSync(p, fs.readFileSync(p,'utf8').replaceAll('YOUR_DIFY_CHATBOT_TOKEN', token));"
       - name: Build
         run: npm run build
       - name: Add SPA fallback
