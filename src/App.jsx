@@ -17,8 +17,8 @@ const BASE_URL = import.meta.env.BASE_URL;
 const BASE_PATH = BASE_URL.endsWith('/') ? BASE_URL.slice(0, -1) : BASE_URL;
 const LEGACY_PROJECT_ALIASES = {
   'ai-knowledge-base': 'rag-knowledge-base',
-  'prompt-template-library': 'ecommerce-sft-evaluation',
-  'data-quality-dashboard': 'multimodal-training-data',
+  'prompt-template-library': 'sft-model-evaluation',
+  'data-quality-dashboard': 'multimodal-data-evaluation',
 };
 
 function stripBasePath(pathname) {
