@@ -15,6 +15,11 @@ import { articles } from './data/articles.js';
 
 const BASE_URL = import.meta.env.BASE_URL;
 const BASE_PATH = BASE_URL.endsWith('/') ? BASE_URL.slice(0, -1) : BASE_URL;
+const LEGACY_PROJECT_ALIASES = {
+  'ai-knowledge-base': 'rag-knowledge-base',
+  'prompt-template-library': 'ecommerce-sft-evaluation',
+  'data-quality-dashboard': 'multimodal-training-data',
+};
 
 function stripBasePath(pathname) {
   if (BASE_PATH && pathname.startsWith(BASE_PATH)) {
@@ -43,7 +48,8 @@ function App() {
   const currentProject = useMemo(() => {
     const projectPath = currentPath.startsWith('/projects/') ? currentPath.slice('/projects/'.length) : '';
     const projectSlug = projectPath.endsWith('/') ? projectPath.slice(0, -1) : projectPath;
-    return projects.find((project) => project.slug === projectSlug);
+    const resolvedSlug = LEGACY_PROJECT_ALIASES[projectSlug] || projectSlug;
+    return projects.find((project) => project.slug === resolvedSlug);
   }, [currentPath]);
 
   useEffect(() => {
