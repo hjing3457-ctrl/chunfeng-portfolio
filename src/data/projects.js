@@ -1,7 +1,7 @@
 export const projects = [
   {
     slug: 'sft-model-evaluation',
-    title: '3C智能客服SFT数据构造与模型评测',
+    title: '3C电商智能客服文本SFT数据构造与模型评测',
     type: '真实项目 · SFT与模型评测',
     description:
       '面向3C电商售前、售后、投诉和异常场景，完成历史对话清洗、意图分类、SFT样本构建、标注流程管理及模型效果评测。',
@@ -85,14 +85,14 @@ export const projects = [
       },
       {
         label: '效率与评测',
-        text: '使用Python图片预标注工具辅助初步处理，再由人工复核；结合Bad Case检查模型在商品识别、属性判断、图文一致性和售后场景中的表现。',
+        text: '使用基于AI编程工具搭建的图片预标注工具辅助初步处理，再由人工复核；结合Bad Case检查模型在商品识别、属性判断、图文一致性和售后场景中的表现。',
       },
       {
         label: '项目成果',
         text: '完成3000+张多模态图片样本处理，图片处理效率提升约35%，形成多模态标签、质检和Bad Case优化闭环。',
       },
     ],
-    tags: ['多模态', '图文一致性', 'Python', '质量管理'],
+    tags: ['多模态', '图文一致性', 'AI编程工具', '质量管理'],
     gradient: 'linear-gradient(135deg, #dbeafe 0%, #fef3c7 50%, #fbcfe8 100%)',
   },
 ];
