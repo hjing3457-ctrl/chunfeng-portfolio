@@ -13,7 +13,8 @@ import ContactSection from './components/contact-section.jsx';
 import { projects } from './data/projects.js';
 import { articles } from './data/articles.js';
 
-const BASE_PATH = import.meta.env.BASE_URL.replace(//$/, '');
+const BASE_URL = import.meta.env.BASE_URL;
+const BASE_PATH = BASE_URL.endsWith('/') ? BASE_URL.slice(0, -1) : BASE_URL;
 
 function stripBasePath(pathname) {
   if (BASE_PATH && pathname.startsWith(BASE_PATH)) {
@@ -34,16 +35,14 @@ function App() {
   const [currentPath, setCurrentPath] = useState(getCurrentPath);
 
   const currentArticle = useMemo(() => {
-    const articleSlug = currentPath.startsWith('/articles/')
-      ? currentPath.replace('/articles/', '').replace(//$/, '')
-      : '';
+    const articlePath = currentPath.startsWith('/articles/') ? currentPath.slice('/articles/'.length) : '';
+    const articleSlug = articlePath.endsWith('/') ? articlePath.slice(0, -1) : articlePath;
     return articles.find((article) => article.slug === articleSlug);
   }, [currentPath]);
 
   const currentProject = useMemo(() => {
-    const projectSlug = currentPath.startsWith('/projects/')
-      ? currentPath.replace('/projects/', '').replace(//$/, '')
-      : '';
+    const projectPath = currentPath.startsWith('/projects/') ? currentPath.slice('/projects/'.length) : '';
+    const projectSlug = projectPath.endsWith('/') ? projectPath.slice(0, -1) : projectPath;
     return projects.find((project) => project.slug === projectSlug);
   }, [currentPath]);
 
