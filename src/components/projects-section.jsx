@@ -2,37 +2,40 @@ import SectionHeading from './section-heading.jsx';
 import { projects } from '../data/projects.js';
 
 function ProjectsSection({ onOpenProject }) {
+  const siteBase = import.meta.env.BASE_URL;
+
   return (
     <section className="section-shell" id="projects">
       <SectionHeading
-        eyebrow="Selected Works"
-        title="作品集"
-        description="三个从真实问题出发的概念项目，点击“阅读文章”查看完整的设计思路。"
+        eyebrow="Selected Projects"
+        title="真实项目案例"
+        description="围绕SFT、RAG与多模态训练数据，展示承担工作、实施方法、评测维度和可验证成果。"
       />
       <div className="project-grid">
         {projects.map((project) => (
           <article className="project-card" key={project.slug}>
             <div className="project-cover" style={{ background: project.gradient }}>
-              <span>{project.title}</span>
+              <span>{project.type}</span>
             </div>
             <div className="project-body">
               <p className="project-type">{project.type}</p>
               <h3>{project.title}</h3>
               <p className="project-description">{project.description}</p>
+              <ul className="project-metrics">
+                {project.metrics.map((metric) => <li key={metric}>{metric}</li>)}
+              </ul>
               <div className="tag-list" aria-label={`${project.title}关键词`}>
-                {project.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
+                {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
               <a
                 className="text-link"
-                href={`/projects/${project.slug}`}
+                href={`${siteBase}projects/${project.slug}`}
                 onClick={(event) => {
                   event.preventDefault();
                   onOpenProject(project.slug);
                 }}
               >
-                阅读文章 →
+                查看完整案例 →
               </a>
             </div>
           </article>

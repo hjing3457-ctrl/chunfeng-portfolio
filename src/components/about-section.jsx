@@ -4,21 +4,20 @@ import { profile } from '../data/profile.js';
 function AboutSection() {
   return (
     <section className="section-shell about-layout" id="about">
-      <div className="portrait-card" aria-label="人物头像占位">
+      <div className="portrait-card professional-portrait" aria-label={`${profile.name}职业名片`}>
         <div className="portrait-glow" />
-        <span>春</span>
+        <span>景</span>
+        <div className="portrait-caption">
+          <strong>{profile.name}</strong>
+          <small>AI训练师 · 深圳</small>
+        </div>
       </div>
       <div className="about-content">
-        <SectionHeading eyebrow="About" title="关于我" />
+        <SectionHeading eyebrow="Professional Profile" title="专业简介" />
         <p className="about-text">{profile.about}</p>
-        <div className="role-list" aria-label="身份标签">
-          {profile.roles.map((role) => (
-            <span key={role}>{role}</span>
-          ))}
-        </div>
-        <div className="contact-list">
-          <a href={`mailto:${profile.contacts.email}`}>Email：{profile.contacts.email}</a>
-          <span>微信：{profile.contacts.wechat}</span>
+        <p className="education-line">{profile.education}</p>
+        <div className="role-list" aria-label="专业标签">
+          {profile.roles.map((role) => <span key={role}>{role}</span>)}
         </div>
         <div className="metrics-grid">
           {profile.metrics.map((metric) => (

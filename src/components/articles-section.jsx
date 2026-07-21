@@ -2,12 +2,14 @@ import SectionHeading from './section-heading.jsx';
 import { articles } from '../data/articles.js';
 
 function ArticlesSection({ onOpenArticle }) {
+  const siteBase = import.meta.env.BASE_URL;
+
   return (
     <section className="section-shell" id="articles">
       <SectionHeading
-        eyebrow="Writing"
-        title="文章"
-        description="把阶段性的想法写下来，让探索留下可回看的线索。"
+        eyebrow="Methods & Notes"
+        title="方法沉淀"
+        description="把AI产品、RAG知识库和Prompt实践中的判断过程整理成可复用的方法。"
       />
       <div className="article-grid">
         {articles.map((article) => (
@@ -15,20 +17,11 @@ function ArticlesSection({ onOpenArticle }) {
             <span className="article-category">{article.category}</span>
             <h3>{article.title}</h3>
             <p>{article.summary}</p>
-            <div className="article-meta">
-              <span>{article.date}</span>
-              <span>{article.readTime}</span>
-            </div>
-            <a
-              className="text-link"
-              href={`/articles/${article.slug}`}
-              onClick={(event) => {
-                event.preventDefault();
-                onOpenArticle(article.slug);
-              }}
-            >
-              阅读全文 →
-            </a>
+            <div className="article-meta"><span>{article.date}</span><span>{article.readTime}</span></div>
+            <a className="text-link" href={`${siteBase}articles/${article.slug}`} onClick={(event) => {
+              event.preventDefault();
+              onOpenArticle(article.slug);
+            }}>阅读全文 →</a>
           </article>
         ))}
       </div>

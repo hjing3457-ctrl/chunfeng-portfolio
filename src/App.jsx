@@ -3,7 +3,9 @@ import Navbar from './components/navbar.jsx';
 import Hero from './components/hero.jsx';
 import StatusSection from './components/status-section.jsx';
 import AboutSection from './components/about-section.jsx';
+import ExperienceSection from './components/experience-section.jsx';
 import ProjectsSection from './components/projects-section.jsx';
+import WorkflowSection from './components/workflow-section.jsx';
 import ProjectDetail from './components/project-detail.jsx';
 import ArticlesSection from './components/articles-section.jsx';
 import ArticleDetail from './components/article-detail.jsx';
@@ -11,8 +13,21 @@ import ContactSection from './components/contact-section.jsx';
 import { projects } from './data/projects.js';
 import { articles } from './data/articles.js';
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(//$/, '');
+
+function stripBasePath(pathname) {
+  if (BASE_PATH && pathname.startsWith(BASE_PATH)) {
+    return pathname.slice(BASE_PATH.length) || '/';
+  }
+  return pathname || '/';
+}
+
+function withBasePath(path) {
+  return `${BASE_PATH}${path}` || path;
+}
+
 function getCurrentPath() {
-  return window.location.pathname;
+  return stripBasePath(window.location.pathname);
 }
 
 function App() {
@@ -20,69 +35,59 @@ function App() {
 
   const currentArticle = useMemo(() => {
     const articleSlug = currentPath.startsWith('/articles/')
-      ? currentPath.replace('/articles/', '').replace(/\/$/, '')
+      ? currentPath.replace('/articles/', '').replace(//$/, '')
       : '';
-
     return articles.find((article) => article.slug === articleSlug);
   }, [currentPath]);
 
   const currentProject = useMemo(() => {
     const projectSlug = currentPath.startsWith('/projects/')
-      ? currentPath.replace('/projects/', '').replace(/\/$/, '')
+      ? currentPath.replace('/projects/', '').replace(//$/, '')
       : '';
-
     return projects.find((project) => project.slug === projectSlug);
   }, [currentPath]);
 
   useEffect(() => {
     const currentEntry = currentArticle ?? currentProject;
-    const pageTitle = currentEntry
-      ? `${currentEntry.title}｜春风十二度`
-      : '春风十二度｜个人作品集';
-    const pageDescription = currentEntry?.summary
-      ?? currentEntry?.description
-      ?? '春风十二度的个人作品集网站，展示 AI 探索、作品、文章记录和个人成长。';
-    const descriptionElement = document.querySelector('meta[name="description"]');
-
+    const pageTitle = currentEntry ? `${currentEntry.title}｜景红路` : '景红路｜AI训练师作品集';
+    const pageDescription = currentEntry?.summary ?? currentEntry?.description
+      ?? '景红路的AI训练师作品集，展示SFT数据构建、RAG知识库、模型评测与多模态数据评估项目。';
     document.title = pageTitle;
-    descriptionElement?.setAttribute('content', pageDescription);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', pageDescription);
   }, [currentArticle, currentProject]);
 
   useEffect(() => {
-    function handlePopState() {
-      setCurrentPath(getCurrentPath());
-    }
-
+    const handlePopState = () => setCurrentPath(getCurrentPath());
     window.addEventListener('popstate', handlePopState);
-
-    return () => {
-      window.removeEventListener('popstate', handlePopState);
-    };
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  useEffect(() => {
+    if (currentPath === '/' && window.location.hash) {
+      window.setTimeout(() => document.querySelector(window.location.hash)?.scrollIntoView(), 0);
+    }
+  }, [currentPath]);
+
   function navigateHome(hash = '') {
-    window.history.pushState({}, '', `/${hash}`);
+    window.history.pushState({}, '', withBasePath(`/${hash}`));
     setCurrentPath('/');
-
     window.setTimeout(() => {
-      if (!hash) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
+      if (!hash) return window.scrollTo({ top: 0, behavior: 'smooth' });
       document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
     }, 0);
   }
 
-  function openArticle(articleSlug) {
-    window.history.pushState({}, '', `/articles/${articleSlug}`);
-    setCurrentPath(`/articles/${articleSlug}`);
+  function openArticle(slug) {
+    const path = `/articles/${slug}`;
+    window.history.pushState({}, '', withBasePath(path));
+    setCurrentPath(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function openProject(projectSlug) {
-    window.history.pushState({}, '', `/projects/${projectSlug}`);
-    setCurrentPath(`/projects/${projectSlug}`);
+  function openProject(slug) {
+    const path = `/projects/${slug}`;
+    window.history.pushState({}, '', withBasePath(path));
+    setCurrentPath(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -101,7 +106,9 @@ function App() {
           <Hero />
           <StatusSection />
           <AboutSection />
+          <ExperienceSection />
           <ProjectsSection onOpenProject={openProject} />
+          <WorkflowSection />
           <ArticlesSection onOpenArticle={openArticle} />
           <ContactSection />
         </main>

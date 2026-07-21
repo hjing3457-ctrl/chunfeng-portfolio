@@ -1,18 +1,18 @@
 import SectionHeading from './section-heading.jsx';
-import { statusItems } from '../data/profile.js';
+import { capabilityItems } from '../data/profile.js';
 
 function StatusSection() {
   return (
-    <section className="section-shell" id="status" aria-labelledby="status-title">
+    <section className="section-shell" id="capabilities" aria-labelledby="capabilities-title">
       <SectionHeading
-        eyebrow="Current State"
-        title="最近在做什么"
-        description="没有宏大计划，先把感兴趣的事一件件做出来。"
+        eyebrow="Core Capabilities"
+        title="核心能力"
+        description="从数据标准、样本构建到模型评测，把业务问题转化为可执行、可验证的质量闭环。"
       />
-      <div className="status-grid">
-        {statusItems.map((item) => (
-          <article className="soft-card status-card" key={item.title}>
-            <span className="card-dot" />
+      <div className="status-grid capability-grid">
+        {capabilityItems.map((item) => (
+          <article className="soft-card status-card capability-card" key={item.title}>
+            <span className="capability-number">{item.number}</span>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
           </article>
