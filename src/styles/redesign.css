@@ -44,3 +44,47 @@
 @media (max-width: 1100px) { .capability-grid { grid-template-columns: repeat(2,1fr); } .workflow-list { grid-template-columns: repeat(3,1fr); } }
 @media (max-width: 920px) { .professional-panel { border-radius: 32px; } .project-result-strip { grid-template-columns: 1fr; } }
 @media (max-width: 680px) { .brand-copy small { display: none; } .hero-name { margin-top: 10px; } .professional-panel-head { display: grid; } .availability-badge { justify-self: start; } .evidence-grid,.capability-grid,.workflow-list { grid-template-columns: 1fr; } .capability-card { min-height: auto; } .workflow-list li { min-height: 110px; } .workflow-list li:not(:last-child)::after { top: auto; right: 50%; bottom: -15px; transform: rotate(90deg); } .project-case-content section { padding-left: 0; } .case-step { position: static; margin-bottom: 10px; } }
+
+/* Keep the mobile canvas and sticky navigation inside the viewport. */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.site-header,
+.nav-topline,
+.nav-links,
+.hero-copy,
+.article-detail-shell {
+  min-width: 0;
+}
+
+@media (max-width: 680px) {
+  .site-header {
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav-topline {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .nav-action {
+    flex: 0 0 auto;
+    max-width: 92px;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    min-width: 0;
+    overscroll-behavior-inline: contain;
+  }
+}
